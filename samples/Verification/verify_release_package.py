@@ -110,7 +110,7 @@ def verify_package(run, receipt):
         api_fixture = package.read("docs/api-0.1.0.txt")
         assert api_fixture == (REPO / "docs/api-0.1.0.txt").read_bytes()
         entries = {name: package.read(name) for name in package.namelist()
-                   if name.endswith(".md") or name == "LICENSE"}
+                   if name.endswith((".md", ".txt")) or name == "LICENSE"}
         verify_nuget_readme(entries)
     return {"packageSha256": observed, "entryCount": len(names), "license": license_metadata.text,
             "apiFixtureSha256": digest(api_fixture),
