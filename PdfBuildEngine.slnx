@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="src/PdfBuildEngine/PdfBuildEngine.csproj" />
+  <Project Path="tests/PdfBuildEngine.Tests/PdfBuildEngine.Tests.csproj" />
+  <Project Path="benchmarks/PdfBuildEngine.Benchmarks/PdfBuildEngine.Benchmarks.csproj" />
+  <Project Path="samples/PdfBuildEngine.Samples/PdfBuildEngine.Samples.csproj" />
+  <Project Path="samples/PdfBuildEngine.GettingStarted/PdfBuildEngine.GettingStarted.csproj" />
+  <Project Path="samples/PdfBuildEngine.StressSamples/PdfBuildEngine.StressSamples.csproj" />
+</Solution>

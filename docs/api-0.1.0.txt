@@ -1,0 +1,1080 @@
+PdfBuildEngine 0.1.0 public API (net10.0)
+Compiled declared public signatures. The XML documentation ships beside the assembly.
+The version 1 JSON contract is described in persistence.md.
+
+PdfBuildEngine.IPdfAssetResolver
+  Method System.Nullable`1[System.ReadOnlyMemory`1[System.Byte]] Resolve(System.String, System.Threading.CancellationToken)
+  Method System.Threading.Tasks.ValueTask`1[System.Nullable`1[System.ReadOnlyMemory`1[System.Byte]]] ResolveAsync(System.String, System.Threading.CancellationToken)
+
+PdfBuildEngine.PdfArchive
+  Method Byte[] SaveDocument(PdfBuildEngine.PdfSavedDocument, PdfBuildEngine.PdfLimits, System.Threading.CancellationToken)
+  Method Byte[] SaveReproduction(PdfBuildEngine.PdfReproductionRecord, PdfBuildEngine.PdfLimits, System.Threading.CancellationToken)
+  Method Byte[] SaveTemplate(PdfBuildEngine.PdfSavedTemplate, PdfBuildEngine.PdfLimits, System.Threading.CancellationToken)
+  Method Byte[] SaveTemplateData(PdfBuildEngine.PdfTemplateData, PdfBuildEngine.PdfLimits, System.Threading.CancellationToken)
+  Method PdfBuildEngine.PdfReproductionRecord LoadReproduction(System.ReadOnlyMemory`1[System.Byte], PdfBuildEngine.PdfLimits, System.Threading.CancellationToken)
+  Method PdfBuildEngine.PdfSavedDocument LoadDocument(System.ReadOnlyMemory`1[System.Byte], PdfBuildEngine.PdfLimits, System.Threading.CancellationToken)
+  Method PdfBuildEngine.PdfSavedTemplate LoadTemplate(System.ReadOnlyMemory`1[System.Byte], PdfBuildEngine.PdfLimits, System.Threading.CancellationToken)
+  Method PdfBuildEngine.PdfTemplateData LoadTemplateData(System.ReadOnlyMemory`1[System.Byte], PdfBuildEngine.PdfLimits, System.Threading.CancellationToken)
+
+PdfBuildEngine.PdfArtifact
+  Constructor Void .ctor(System.String, PdfBuildEngine.PdfVectorPath)
+  Method Boolean Equals(PdfBuildEngine.PdfArtifact)
+  Method Boolean Equals(PdfBuildEngine.PdfBlock)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfArtifact, PdfBuildEngine.PdfArtifact)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfArtifact, PdfBuildEngine.PdfArtifact)
+  Method Int32 GetHashCode()
+  Method PdfBuildEngine.PdfArtifact <Clone>$()
+  Method System.String ToString()
+  Method Void Deconstruct(System.String ByRef, PdfBuildEngine.PdfVectorPath ByRef)
+  Property PdfBuildEngine.PdfVectorPath Path
+
+PdfBuildEngine.PdfAssetHash
+  Constructor Void .ctor(System.String, System.String)
+  Method Boolean Equals(PdfBuildEngine.PdfAssetHash)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfAssetHash, PdfBuildEngine.PdfAssetHash)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfAssetHash, PdfBuildEngine.PdfAssetHash)
+  Method Int32 GetHashCode()
+  Method PdfBuildEngine.PdfAssetHash <Clone>$()
+  Method System.String ToString()
+  Method Void Deconstruct(System.String ByRef, System.String ByRef)
+  Property System.String Id
+  Property System.String Sha256
+
+PdfBuildEngine.PdfBindChart
+  Constructor Void .ctor(System.String, System.String, System.String, System.Collections.Immutable.ImmutableArray`1[System.String])
+  Method Boolean Equals(PdfBuildEngine.PdfBindChart)
+  Method Boolean Equals(PdfBuildEngine.PdfTemplateBinding)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfBindChart, PdfBuildEngine.PdfBindChart)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfBindChart, PdfBuildEngine.PdfBindChart)
+  Method Int32 GetHashCode()
+  Method PdfBuildEngine.PdfBindChart <Clone>$()
+  Method System.String ToString()
+  Method Void Deconstruct(System.String ByRef, System.String ByRef, System.String ByRef, System.Collections.Immutable.ImmutableArray`1[System.String] ByRef)
+  Property System.Collections.Immutable.ImmutableArray`1[System.String] ValueFields
+  Property System.String CategoryField
+
+PdfBuildEngine.PdfBindCondition
+  Constructor Void .ctor(System.String, System.String, Boolean)
+  Method Boolean Equals(PdfBuildEngine.PdfBindCondition)
+  Method Boolean Equals(PdfBuildEngine.PdfTemplateBinding)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfBindCondition, PdfBuildEngine.PdfBindCondition)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfBindCondition, PdfBuildEngine.PdfBindCondition)
+  Method Int32 GetHashCode()
+  Method PdfBuildEngine.PdfBindCondition <Clone>$()
+  Method System.String ToString()
+  Method Void Deconstruct(System.String ByRef, System.String ByRef, Boolean ByRef)
+  Property Boolean IncludeWhen
+
+PdfBuildEngine.PdfBindImage
+  Constructor Void .ctor(System.String, System.String)
+  Method Boolean Equals(PdfBuildEngine.PdfBindImage)
+  Method Boolean Equals(PdfBuildEngine.PdfTemplateBinding)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfBindImage, PdfBuildEngine.PdfBindImage)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfBindImage, PdfBuildEngine.PdfBindImage)
+  Method Int32 GetHashCode()
+  Method PdfBuildEngine.PdfBindImage <Clone>$()
+  Method System.String ToString()
+  Method Void Deconstruct(System.String ByRef, System.String ByRef)
+
+PdfBuildEngine.PdfBindRows
+  Constructor Void .ctor(System.String, System.String, System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfTemplateColumn])
+  Method Boolean Equals(PdfBuildEngine.PdfBindRows)
+  Method Boolean Equals(PdfBuildEngine.PdfTemplateBinding)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfBindRows, PdfBuildEngine.PdfBindRows)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfBindRows, PdfBuildEngine.PdfBindRows)
+  Method Int32 GetHashCode()
+  Method PdfBuildEngine.PdfBindRows <Clone>$()
+  Method System.String ToString()
+  Method Void Deconstruct(System.String ByRef, System.String ByRef, System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfTemplateColumn] ByRef)
+  Property System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfTemplateColumn] Columns
+
+PdfBuildEngine.PdfBindText
+  Constructor Void .ctor(System.String, System.String, System.String, System.String, System.String)
+  Method Boolean Equals(PdfBuildEngine.PdfBindText)
+  Method Boolean Equals(PdfBuildEngine.PdfTemplateBinding)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfBindText, PdfBuildEngine.PdfBindText)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfBindText, PdfBuildEngine.PdfBindText)
+  Method Int32 GetHashCode()
+  Method PdfBuildEngine.PdfBindText <Clone>$()
+  Method System.String ToString()
+  Method Void Deconstruct(System.String ByRef, System.String ByRef, System.String ByRef, System.String ByRef, System.String ByRef)
+  Property System.String Format
+  Property System.String Prefix
+  Property System.String Suffix
+
+PdfBuildEngine.PdfBlock
+  Method Boolean Equals(PdfBuildEngine.PdfBlock)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfBlock, PdfBuildEngine.PdfBlock)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfBlock, PdfBuildEngine.PdfBlock)
+  Method Int32 GetHashCode()
+  Method PdfBuildEngine.PdfBlock <Clone>$()
+  Method System.String ToString()
+  Method Void Deconstruct(System.String ByRef)
+  Property PdfBuildEngine.PdfStyle Style
+  Property System.String Id
+  Property System.String StyleName
+
+PdfBuildEngine.PdfBoundTemplate
+  Constructor Void .ctor(PdfBuildEngine.PdfDocument, System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfAssetHash])
+  Method Boolean Equals(PdfBuildEngine.PdfBoundTemplate)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfBoundTemplate, PdfBuildEngine.PdfBoundTemplate)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfBoundTemplate, PdfBuildEngine.PdfBoundTemplate)
+  Method Int32 GetHashCode()
+  Method PdfBuildEngine.PdfBoundTemplate <Clone>$()
+  Method System.String ToString()
+  Method Void Deconstruct(PdfBuildEngine.PdfDocument ByRef, System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfAssetHash] ByRef)
+  Property PdfBuildEngine.PdfDocument Document
+  Property System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfAssetHash] Assets
+
+PdfBuildEngine.PdfBox
+  Constructor Void .ctor(Double, Double, Double, Double)
+  Method Boolean Equals(PdfBuildEngine.PdfBox)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfBox, PdfBuildEngine.PdfBox)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfBox, PdfBuildEngine.PdfBox)
+  Method Int32 GetHashCode()
+  Method System.String ToString()
+  Method Void Deconstruct(Double ByRef, Double ByRef, Double ByRef, Double ByRef)
+  Property Double Height
+  Property Double Width
+  Property Double X
+  Property Double Y
+
+PdfBuildEngine.PdfChart
+  Constructor Void .ctor(System.String, PdfBuildEngine.PdfChartKind, System.String, System.String, System.Collections.Immutable.ImmutableArray`1[System.String], System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfChartSeries], System.String, System.String, System.Nullable`1[System.Double], System.Nullable`1[System.Double], System.String, Double)
+  Method Boolean Equals(PdfBuildEngine.PdfBlock)
+  Method Boolean Equals(PdfBuildEngine.PdfChart)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfChart, PdfBuildEngine.PdfChart)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfChart, PdfBuildEngine.PdfChart)
+  Method Int32 GetHashCode()
+  Method PdfBuildEngine.PdfChart <Clone>$()
+  Method System.String ToString()
+  Method Void Deconstruct(System.String ByRef, PdfBuildEngine.PdfChartKind ByRef, System.String ByRef, System.String ByRef, System.Collections.Immutable.ImmutableArray`1[System.String] ByRef, System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfChartSeries] ByRef, System.String ByRef, System.String ByRef, System.Nullable`1[System.Double] ByRef, System.Nullable`1[System.Double] ByRef, System.String ByRef, Double ByRef)
+  Property Double FlowHeight
+  Property PdfBuildEngine.PdfChartKind Kind
+  Property System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfChartSeries] Series
+  Property System.Collections.Immutable.ImmutableArray`1[System.String] Categories
+  Property System.Nullable`1[System.Double] AxisMaximum
+  Property System.Nullable`1[System.Double] AxisMinimum
+  Property System.String Alternative
+  Property System.String Caption
+  Property System.String CategoryHeading
+  Property System.String CategoryHeadingLanguage
+  Property System.String Culture
+  Property System.String Title
+  Property System.String Unit
+
+PdfBuildEngine.PdfChartKind
+  Bar = 0
+  Line = 1
+
+PdfBuildEngine.PdfChartSeries
+  Constructor Void .ctor(System.String, System.Collections.Immutable.ImmutableArray`1[System.Double])
+  Method Boolean Equals(PdfBuildEngine.PdfChartSeries)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfChartSeries, PdfBuildEngine.PdfChartSeries)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfChartSeries, PdfBuildEngine.PdfChartSeries)
+  Method Int32 GetHashCode()
+  Method PdfBuildEngine.PdfChartSeries <Clone>$()
+  Method System.String ToString()
+  Method Void Deconstruct(System.String ByRef, System.Collections.Immutable.ImmutableArray`1[System.Double] ByRef)
+  Property System.Collections.Immutable.ImmutableArray`1[System.Double] Values
+  Property System.String Name
+
+PdfBuildEngine.PdfColor
+  Constructor Void .ctor(Byte, Byte, Byte)
+  Method Boolean Equals(PdfBuildEngine.PdfColor)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfColor, PdfBuildEngine.PdfColor)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfColor, PdfBuildEngine.PdfColor)
+  Method Int32 GetHashCode()
+  Method System.String ToString()
+  Method Void Deconstruct(Byte ByRef, Byte ByRef, Byte ByRef)
+  Property Byte Blue
+  Property Byte Green
+  Property Byte Red
+
+PdfBuildEngine.PdfColumn
+  Constructor Void .ctor(Double, Boolean)
+  Method Boolean Equals(PdfBuildEngine.PdfColumn)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfColumn, PdfBuildEngine.PdfColumn)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfColumn, PdfBuildEngine.PdfColumn)
+  Method Int32 GetHashCode()
+  Method PdfBuildEngine.PdfColumn Fixed(Double)
+  Method PdfBuildEngine.PdfColumn Weight(Double)
+  Method System.String ToString()
+  Method Void Deconstruct(Double ByRef, Boolean ByRef)
+  Property Boolean IsProportional
+  Property Double Value
+  Property System.Nullable`1[PdfBuildEngine.PdfTextAlignment] Alignment
+
+PdfBuildEngine.PdfDiagnostic
+  Method Boolean Equals(PdfBuildEngine.PdfDiagnostic)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfDiagnostic, PdfBuildEngine.PdfDiagnostic)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfDiagnostic, PdfBuildEngine.PdfDiagnostic)
+  Method Int32 GetHashCode()
+  Method PdfBuildEngine.PdfDiagnostic <Clone>$()
+  Method System.String ToString()
+  Property PdfBuildEngine.PdfDiagnosticSeverity Severity
+  Property PdfBuildEngine.PdfDiagnosticStage Stage
+  Property System.String Id
+  Property System.String Message
+  Property System.String Path
+
+PdfBuildEngine.PdfDiagnosticSeverity
+  Error = 2
+  HumanReview = 1
+  Warning = 0
+
+PdfBuildEngine.PdfDiagnosticStage
+  Assets = 1
+  Definition = 0
+  Layout = 3
+  Output = 5
+  Persistence = 6
+  Semantics = 4
+  Typography = 2
+
+PdfBuildEngine.PdfDocument
+  Constructor Void .ctor(System.String, System.String, System.String, System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfPage], PdfBuildEngine.PdfTheme)
+  Method Boolean Equals(PdfBuildEngine.PdfDocument)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfDocument, PdfBuildEngine.PdfDocument)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfDocument, PdfBuildEngine.PdfDocument)
+  Method Int32 GetHashCode()
+  Method PdfBuildEngine.PdfDocument <Clone>$()
+  Method PdfBuildEngine.PdfDocument Create(System.String, System.String, System.String, System.Action`1[PdfBuildEngine.PdfDocumentBuilder])
+  Method System.String ToString()
+  Method Void Deconstruct(System.String ByRef, System.String ByRef, System.String ByRef, System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfPage] ByRef, PdfBuildEngine.PdfTheme ByRef)
+  Property PdfBuildEngine.PdfTheme Theme
+  Property System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfPage] Pages
+  Property System.String Font
+  Property System.String Language
+  Property System.String Title
+
+PdfBuildEngine.PdfDocumentBuilder
+  Constructor Void .ctor()
+  Method PdfBuildEngine.PdfDocumentBuilder Page(PdfBuildEngine.PdfPageSize, System.Action`1[PdfBuildEngine.PdfPageBuilder])
+  Method PdfBuildEngine.PdfDocumentBuilder Theme(PdfBuildEngine.PdfTheme)
+
+PdfBuildEngine.PdfEngine
+  Constructor Void .ctor(PdfBuildEngine.PdfEngineOptions, PdfBuildEngine.IPdfAssetResolver)
+  Method PdfBuildEngine.PdfLayoutResult InspectLayout(PdfBuildEngine.PdfDocument, System.Threading.CancellationToken)
+  Method PdfBuildEngine.PdfRecordedRender RenderRecorded(PdfBuildEngine.PdfSavedDocument, System.IO.Stream, System.Threading.CancellationToken)
+  Method PdfBuildEngine.PdfRecordedRender RenderRecorded(PdfBuildEngine.PdfSavedTemplate, PdfBuildEngine.PdfTemplateData, System.IO.Stream, System.Threading.CancellationToken)
+  Method PdfBuildEngine.PdfRecordedRender Reproduce(PdfBuildEngine.PdfSavedDocument, PdfBuildEngine.PdfReproductionRecord, System.IO.Stream, System.Threading.CancellationToken)
+  Method PdfBuildEngine.PdfRecordedRender Reproduce(PdfBuildEngine.PdfSavedTemplate, PdfBuildEngine.PdfTemplateData, PdfBuildEngine.PdfReproductionRecord, System.IO.Stream, System.Threading.CancellationToken)
+  Method PdfBuildEngine.PdfRenderResult Render(PdfBuildEngine.PdfDocument, System.IO.Stream, System.Threading.CancellationToken)
+  Method System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfDiagnostic] Validate(PdfBuildEngine.PdfDocument, System.Threading.CancellationToken)
+  Method System.Threading.Tasks.ValueTask`1[PdfBuildEngine.PdfRenderResult] RenderAsync(PdfBuildEngine.PdfDocument, System.IO.Stream, System.Threading.CancellationToken)
+  Property PdfBuildEngine.PdfEngineOptions Options
+
+PdfBuildEngine.PdfEngineOptions
+  Constructor Void .ctor(PdfBuildEngine.PdfVersion, Boolean, PdfBuildEngine.PdfLimits, System.Collections.Generic.IEnumerable`1[System.String], PdfBuildEngine.PdfStyle)
+  Property Boolean CompressStreams
+  Property PdfBuildEngine.PdfLimits Limits
+  Property PdfBuildEngine.PdfStyle DefaultStyle
+  Property PdfBuildEngine.PdfVersion Version
+  Property System.Collections.Immutable.ImmutableArray`1[System.String] FallbackFonts
+
+PdfBuildEngine.PdfFigure
+  Constructor Void .ctor(System.String, PdfBuildEngine.PdfVectorPath, System.String, System.String)
+  Method Boolean Equals(PdfBuildEngine.PdfBlock)
+  Method Boolean Equals(PdfBuildEngine.PdfFigure)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfFigure, PdfBuildEngine.PdfFigure)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfFigure, PdfBuildEngine.PdfFigure)
+  Method Int32 GetHashCode()
+  Method PdfBuildEngine.PdfFigure <Clone>$()
+  Method System.String ToString()
+  Method Void Deconstruct(System.String ByRef, PdfBuildEngine.PdfVectorPath ByRef, System.String ByRef, System.String ByRef)
+  Property PdfBuildEngine.PdfVectorPath Path
+  Property System.String Alternative
+  Property System.String Caption
+
+PdfBuildEngine.PdfHeading
+  Constructor Void .ctor(System.String, Int32, System.String)
+  Method Boolean Equals(PdfBuildEngine.PdfBlock)
+  Method Boolean Equals(PdfBuildEngine.PdfHeading)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfHeading, PdfBuildEngine.PdfHeading)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfHeading, PdfBuildEngine.PdfHeading)
+  Method Int32 GetHashCode()
+  Method PdfBuildEngine.PdfHeading <Clone>$()
+  Method System.String ToString()
+  Method Void Deconstruct(System.String ByRef, Int32 ByRef, System.String ByRef)
+  Property Int32 Level
+  Property System.String Text
+
+PdfBuildEngine.PdfImage
+  Constructor Void .ctor(System.String, System.String, PdfBuildEngine.PdfImageFormat, System.String, System.String, Int32, Int32, Double, Boolean)
+  Method Boolean Equals(PdfBuildEngine.PdfBlock)
+  Method Boolean Equals(PdfBuildEngine.PdfImage)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfImage, PdfBuildEngine.PdfImage)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfImage, PdfBuildEngine.PdfImage)
+  Method Int32 GetHashCode()
+  Method PdfBuildEngine.PdfImage <Clone>$()
+  Method System.String ToString()
+  Method Void Deconstruct(System.String ByRef, System.String ByRef, PdfBuildEngine.PdfImageFormat ByRef, System.String ByRef, System.String ByRef, Int32 ByRef, Int32 ByRef, Double ByRef, Boolean ByRef)
+  Property Boolean IsDecorative
+  Property Double FlowHeight
+  Property Int32 Height
+  Property Int32 Width
+  Property PdfBuildEngine.PdfImageFormat Format
+  Property System.String Alternative
+  Property System.String Asset
+  Property System.String Caption
+
+PdfBuildEngine.PdfImageFormat
+  Jpeg = 0
+  Png = 1
+  RawRgb = 2
+  RawRgba = 3
+
+PdfBuildEngine.PdfInsets
+  Constructor Void .ctor(Double)
+  Constructor Void .ctor(Double, Double, Double, Double)
+  Method Boolean Equals(PdfBuildEngine.PdfInsets)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfInsets, PdfBuildEngine.PdfInsets)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfInsets, PdfBuildEngine.PdfInsets)
+  Method Int32 GetHashCode()
+  Method System.String ToString()
+  Method Void Deconstruct(Double ByRef, Double ByRef, Double ByRef, Double ByRef)
+  Property Double Bottom
+  Property Double Left
+  Property Double Right
+  Property Double Top
+
+PdfBuildEngine.PdfLayoutItem
+  Constructor Void .ctor(Int32, PdfBuildEngine.PdfBox, PdfBuildEngine.PdfStyle, Int32, System.String)
+  Method Boolean Equals(PdfBuildEngine.PdfLayoutItem)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfLayoutItem, PdfBuildEngine.PdfLayoutItem)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfLayoutItem, PdfBuildEngine.PdfLayoutItem)
+  Method Int32 GetHashCode()
+  Method PdfBuildEngine.PdfLayoutItem <Clone>$()
+  Method System.String ToString()
+  Method Void Deconstruct(Int32 ByRef, PdfBuildEngine.PdfBox ByRef, PdfBuildEngine.PdfStyle ByRef, Int32 ByRef, System.String ByRef)
+  Property Int32 DrawingOrder
+  Property Int32 PageIndex
+  Property PdfBuildEngine.PdfBox Bounds
+  Property PdfBuildEngine.PdfStyle Style
+  Property System.String ElementId
+
+PdfBuildEngine.PdfLayoutResult
+  Constructor Void .ctor(System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfPageSize], System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfLayoutItem], System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfDiagnostic])
+  Method Boolean Equals(PdfBuildEngine.PdfLayoutResult)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfLayoutResult, PdfBuildEngine.PdfLayoutResult)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfLayoutResult, PdfBuildEngine.PdfLayoutResult)
+  Method Int32 GetHashCode()
+  Method PdfBuildEngine.PdfLayoutResult <Clone>$()
+  Method System.String ToString()
+  Method Void Deconstruct(System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfPageSize] ByRef, System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfLayoutItem] ByRef, System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfDiagnostic] ByRef)
+  Property System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfDiagnostic] Diagnostics
+  Property System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfLayoutItem] Items
+  Property System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfPageSize] Pages
+
+PdfBuildEngine.PdfLength
+  Method Boolean Equals(PdfBuildEngine.PdfLength)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfLength, PdfBuildEngine.PdfLength)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfLength, PdfBuildEngine.PdfLength)
+  Method Int32 GetHashCode()
+  Method PdfBuildEngine.PdfLength FromCentimetres(Double)
+  Method PdfBuildEngine.PdfLength FromInches(Double)
+  Method PdfBuildEngine.PdfLength FromMillimetres(Double)
+  Method PdfBuildEngine.PdfLength FromPoints(Double)
+  Method System.String ToString()
+  Property Double Points
+
+PdfBuildEngine.PdfLimits
+  Constructor Void .ctor()
+  Method Boolean Equals(PdfBuildEngine.PdfLimits)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfLimits, PdfBuildEngine.PdfLimits)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfLimits, PdfBuildEngine.PdfLimits)
+  Method Int32 GetHashCode()
+  Method PdfBuildEngine.PdfLimits <Clone>$()
+  Method System.String ToString()
+  Property Int32 MaxAssetBytes
+  Property Int32 MaxDecodedImageBytes
+  Property Int32 MaxDepth
+  Property Int32 MaxJsonBytes
+  Property Int32 MaxOperations
+  Property Int32 MaxPages
+  Property Int32 MaxPaginationPasses
+  Property Int32 MaxPdfBytes
+  Property Int32 MaxPixelsPerImage
+  Property Int32 MaxTotalAssetBytes
+  Property Int32 MaxVectorTerms
+
+PdfBuildEngine.PdfLink
+  Constructor Void .ctor(System.String, System.String, System.String, Boolean)
+  Method Boolean Equals(PdfBuildEngine.PdfBlock)
+  Method Boolean Equals(PdfBuildEngine.PdfLink)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfLink, PdfBuildEngine.PdfLink)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfLink, PdfBuildEngine.PdfLink)
+  Method Int32 GetHashCode()
+  Method PdfBuildEngine.PdfLink <Clone>$()
+  Method System.String ToString()
+  Method Void Deconstruct(System.String ByRef, System.String ByRef, System.String ByRef, Boolean ByRef)
+  Property Boolean IsExternal
+  Property System.String Destination
+  Property System.String Text
+
+PdfBuildEngine.PdfList
+  Constructor Void .ctor(System.String, System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfListItem], PdfBuildEngine.PdfListNumbering)
+  Method Boolean Equals(PdfBuildEngine.PdfBlock)
+  Method Boolean Equals(PdfBuildEngine.PdfList)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfList, PdfBuildEngine.PdfList)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfList, PdfBuildEngine.PdfList)
+  Method Int32 GetHashCode()
+  Method PdfBuildEngine.PdfList <Clone>$()
+  Method System.String ToString()
+  Method Void Deconstruct(System.String ByRef, System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfListItem] ByRef, PdfBuildEngine.PdfListNumbering ByRef)
+  Property PdfBuildEngine.PdfListNumbering Numbering
+  Property System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfListItem] Items
+
+PdfBuildEngine.PdfListItem
+  Constructor Void .ctor(System.String, System.String)
+  Method Boolean Equals(PdfBuildEngine.PdfListItem)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfListItem, PdfBuildEngine.PdfListItem)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfListItem, PdfBuildEngine.PdfListItem)
+  Method Int32 GetHashCode()
+  Method PdfBuildEngine.PdfListItem <Clone>$()
+  Method System.String ToString()
+  Method Void Deconstruct(System.String ByRef, System.String ByRef)
+  Property System.String Label
+  Property System.String Text
+
+PdfBuildEngine.PdfListNumbering
+  Circle = 1
+  Decimal = 3
+  Disc = 0
+  LowerAlpha = 7
+  LowerRoman = 5
+  Square = 2
+  UpperAlpha = 6
+  UpperRoman = 4
+
+PdfBuildEngine.PdfPage
+  Constructor Void .ctor(PdfBuildEngine.PdfPageSize, System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfPlacement], System.Collections.Immutable.ImmutableArray`1[System.String], PdfBuildEngine.PdfPageFlow)
+  Method Boolean Equals(PdfBuildEngine.PdfPage)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfPage, PdfBuildEngine.PdfPage)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfPage, PdfBuildEngine.PdfPage)
+  Method Int32 GetHashCode()
+  Method PdfBuildEngine.PdfPage <Clone>$()
+  Method System.String ToString()
+  Method Void Deconstruct(PdfBuildEngine.PdfPageSize ByRef, System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfPlacement] ByRef, System.Collections.Immutable.ImmutableArray`1[System.String] ByRef, PdfBuildEngine.PdfPageFlow ByRef)
+  Property PdfBuildEngine.PdfPageFlow Flow
+  Property PdfBuildEngine.PdfPageSize Size
+  Property System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfPlacement] Content
+  Property System.Collections.Immutable.ImmutableArray`1[System.String] ReadingOrder
+  Property System.String Label
+
+PdfBuildEngine.PdfPageBreak
+  Constructor Void .ctor(System.String)
+  Method Boolean Equals(PdfBuildEngine.PdfBlock)
+  Method Boolean Equals(PdfBuildEngine.PdfPageBreak)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfPageBreak, PdfBuildEngine.PdfPageBreak)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfPageBreak, PdfBuildEngine.PdfPageBreak)
+  Method Int32 GetHashCode()
+  Method PdfBuildEngine.PdfPageBreak <Clone>$()
+  Method System.String ToString()
+  Method Void Deconstruct(System.String ByRef)
+
+PdfBuildEngine.PdfPageBuilder
+  Constructor Void .ctor()
+  Method PdfBuildEngine.PdfPageBuilder Flow(PdfBuildEngine.PdfPageFlow)
+  Method PdfBuildEngine.PdfPageBuilder Label(System.String)
+  Method PdfBuildEngine.PdfPageBuilder Place(PdfBuildEngine.PdfBlock, PdfBuildEngine.PdfBox)
+  Method PdfBuildEngine.PdfPageBuilder ReadingOrder(System.String[])
+
+PdfBuildEngine.PdfPageFlow
+  Constructor Void .ctor(System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfBlock], PdfBuildEngine.PdfInsets, System.String, System.String)
+  Method Boolean Equals(PdfBuildEngine.PdfPageFlow)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfPageFlow, PdfBuildEngine.PdfPageFlow)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfPageFlow, PdfBuildEngine.PdfPageFlow)
+  Method Int32 GetHashCode()
+  Method PdfBuildEngine.PdfPageFlow <Clone>$()
+  Method System.String ToString()
+  Method Void Deconstruct(System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfBlock] ByRef, PdfBuildEngine.PdfInsets ByRef, System.String ByRef, System.String ByRef)
+  Property PdfBuildEngine.PdfInsets Margins
+  Property System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfBlock] Content
+  Property System.String Footer
+  Property System.String Header
+
+PdfBuildEngine.PdfPageSize
+  Constructor Void .ctor(PdfBuildEngine.PdfLength, PdfBuildEngine.PdfLength)
+  Method Boolean Equals(PdfBuildEngine.PdfPageSize)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfPageSize, PdfBuildEngine.PdfPageSize)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfPageSize, PdfBuildEngine.PdfPageSize)
+  Method Int32 GetHashCode()
+  Method PdfBuildEngine.PdfPageSize <Clone>$()
+  Method PdfBuildEngine.PdfPageSize Rotate()
+  Method System.String ToString()
+  Property PdfBuildEngine.PdfLength Height
+  Property PdfBuildEngine.PdfLength Width
+  Property PdfBuildEngine.PdfPageSize A4
+  Property PdfBuildEngine.PdfPageSize Letter
+
+PdfBuildEngine.PdfParagraph
+  Constructor Void .ctor(System.String, System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfRun])
+  Constructor Void .ctor(System.String, System.String)
+  Method Boolean Equals(PdfBuildEngine.PdfBlock)
+  Method Boolean Equals(PdfBuildEngine.PdfParagraph)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfParagraph, PdfBuildEngine.PdfParagraph)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfParagraph, PdfBuildEngine.PdfParagraph)
+  Method Int32 GetHashCode()
+  Method PdfBuildEngine.PdfParagraph <Clone>$()
+  Method System.String ToString()
+  Method Void Deconstruct(System.String ByRef, System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfRun] ByRef)
+  Property System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfRun] Runs
+
+PdfBuildEngine.PdfPersistenceException
+  Property PdfBuildEngine.PdfDiagnostic Diagnostic
+
+PdfBuildEngine.PdfPlacement
+  Constructor Void .ctor(PdfBuildEngine.PdfBlock, PdfBuildEngine.PdfBox)
+  Method Boolean Equals(PdfBuildEngine.PdfPlacement)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfPlacement, PdfBuildEngine.PdfPlacement)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfPlacement, PdfBuildEngine.PdfPlacement)
+  Method Int32 GetHashCode()
+  Method PdfBuildEngine.PdfPlacement <Clone>$()
+  Method System.String ToString()
+  Method Void Deconstruct(PdfBuildEngine.PdfBlock ByRef, PdfBuildEngine.PdfBox ByRef)
+  Property PdfBuildEngine.PdfBlock Block
+  Property PdfBuildEngine.PdfBox Box
+
+PdfBuildEngine.PdfPoint
+  Constructor Void .ctor(PdfBuildEngine.PdfLength, PdfBuildEngine.PdfLength)
+  Method Boolean Equals(PdfBuildEngine.PdfPoint)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfPoint, PdfBuildEngine.PdfPoint)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfPoint, PdfBuildEngine.PdfPoint)
+  Method Int32 GetHashCode()
+  Method System.String ToString()
+  Method Void Deconstruct(PdfBuildEngine.PdfLength ByRef, PdfBuildEngine.PdfLength ByRef)
+  Property PdfBuildEngine.PdfLength X
+  Property PdfBuildEngine.PdfLength Y
+
+PdfBuildEngine.PdfRecordedRender
+  Constructor Void .ctor(PdfBuildEngine.PdfRenderResult, PdfBuildEngine.PdfReproductionRecord)
+  Method Boolean Equals(PdfBuildEngine.PdfRecordedRender)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfRecordedRender, PdfBuildEngine.PdfRecordedRender)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfRecordedRender, PdfBuildEngine.PdfRecordedRender)
+  Method Int32 GetHashCode()
+  Method PdfBuildEngine.PdfRecordedRender <Clone>$()
+  Method System.String ToString()
+  Method Void Deconstruct(PdfBuildEngine.PdfRenderResult ByRef, PdfBuildEngine.PdfReproductionRecord ByRef)
+  Property PdfBuildEngine.PdfRenderResult Render
+  Property PdfBuildEngine.PdfReproductionRecord Record
+
+PdfBuildEngine.PdfRenderResult
+  Constructor Void .ctor(Boolean, Int32, Int64, System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfDiagnostic])
+  Method Boolean Equals(PdfBuildEngine.PdfRenderResult)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfRenderResult, PdfBuildEngine.PdfRenderResult)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfRenderResult, PdfBuildEngine.PdfRenderResult)
+  Method Int32 GetHashCode()
+  Method PdfBuildEngine.PdfRenderResult <Clone>$()
+  Method System.String ToString()
+  Method Void Deconstruct(Boolean ByRef, Int32 ByRef, Int64 ByRef, System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfDiagnostic] ByRef)
+  Property Boolean Succeeded
+  Property Int32 PageCount
+  Property Int64 BytesWritten
+  Property System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfDiagnostic] Diagnostics
+
+PdfBuildEngine.PdfRenderSettings
+  Constructor Void .ctor(PdfBuildEngine.PdfVersion, Boolean, PdfBuildEngine.PdfLimits, System.Collections.Immutable.ImmutableArray`1[System.String], PdfBuildEngine.PdfStyle)
+  Method Boolean Equals(PdfBuildEngine.PdfRenderSettings)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfRenderSettings, PdfBuildEngine.PdfRenderSettings)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfRenderSettings, PdfBuildEngine.PdfRenderSettings)
+  Method Int32 GetHashCode()
+  Method PdfBuildEngine.PdfEngineOptions ToOptions()
+  Method PdfBuildEngine.PdfRenderSettings <Clone>$()
+  Method PdfBuildEngine.PdfRenderSettings FromOptions(PdfBuildEngine.PdfEngineOptions)
+  Method System.String ToString()
+  Method Void Deconstruct(PdfBuildEngine.PdfVersion ByRef, Boolean ByRef, PdfBuildEngine.PdfLimits ByRef, System.Collections.Immutable.ImmutableArray`1[System.String] ByRef, PdfBuildEngine.PdfStyle ByRef)
+  Property Boolean CompressStreams
+  Property PdfBuildEngine.PdfLimits Limits
+  Property PdfBuildEngine.PdfStyle DefaultStyle
+  Property PdfBuildEngine.PdfVersion Version
+  Property System.Collections.Immutable.ImmutableArray`1[System.String] FallbackFonts
+
+PdfBuildEngine.PdfReproductionRecord
+  Constructor Void .ctor(System.String, PdfBuildEngine.PdfRenderSettings, System.String, PdfBuildEngine.PdfRuntimeIdentity, System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfAssetHash], System.String, Int64, System.String, System.String)
+  Method Boolean Equals(PdfBuildEngine.PdfReproductionRecord)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfReproductionRecord, PdfBuildEngine.PdfReproductionRecord)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfReproductionRecord, PdfBuildEngine.PdfReproductionRecord)
+  Method Int32 GetHashCode()
+  Method PdfBuildEngine.PdfReproductionRecord <Clone>$()
+  Method System.String ToString()
+  Method Void Deconstruct(System.String ByRef, PdfBuildEngine.PdfRenderSettings ByRef, System.String ByRef, PdfBuildEngine.PdfRuntimeIdentity ByRef, System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfAssetHash] ByRef, System.String ByRef, Int64 ByRef, System.String ByRef, System.String ByRef)
+  Property Int64 Bytes
+  Property PdfBuildEngine.PdfRenderSettings Settings
+  Property PdfBuildEngine.PdfRuntimeIdentity Runtime
+  Property System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfAssetHash] Assets
+  Property System.String DataSha256
+  Property System.String DocumentSha256
+  Property System.String PdfSha256
+  Property System.String SettingsSha256
+  Property System.String TemplateSha256
+
+PdfBuildEngine.PdfRow
+  Constructor Void .ctor(System.String, System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfRowCell])
+  Method Boolean Equals(PdfBuildEngine.PdfBlock)
+  Method Boolean Equals(PdfBuildEngine.PdfRow)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfRow, PdfBuildEngine.PdfRow)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfRow, PdfBuildEngine.PdfRow)
+  Method Int32 GetHashCode()
+  Method PdfBuildEngine.PdfRow <Clone>$()
+  Method System.String ToString()
+  Method Void Deconstruct(System.String ByRef, System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfRowCell] ByRef)
+  Property System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfRowCell] Cells
+
+PdfBuildEngine.PdfRowCell
+  Constructor Void .ctor(PdfBuildEngine.PdfColumn, PdfBuildEngine.PdfBlock)
+  Method Boolean Equals(PdfBuildEngine.PdfRowCell)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfRowCell, PdfBuildEngine.PdfRowCell)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfRowCell, PdfBuildEngine.PdfRowCell)
+  Method Int32 GetHashCode()
+  Method PdfBuildEngine.PdfRowCell <Clone>$()
+  Method System.String ToString()
+  Method Void Deconstruct(PdfBuildEngine.PdfColumn ByRef, PdfBuildEngine.PdfBlock ByRef)
+  Property PdfBuildEngine.PdfBlock Content
+  Property PdfBuildEngine.PdfColumn Width
+
+PdfBuildEngine.PdfRun
+  Constructor Void .ctor(System.String, System.String)
+  Method Boolean Equals(PdfBuildEngine.PdfRun)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfRun, PdfBuildEngine.PdfRun)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfRun, PdfBuildEngine.PdfRun)
+  Method Int32 GetHashCode()
+  Method PdfBuildEngine.PdfRun <Clone>$()
+  Method System.String ToString()
+  Method Void Deconstruct(System.String ByRef, System.String ByRef)
+  Property System.String Language
+  Property System.String Text
+
+PdfBuildEngine.PdfRuntimeIdentity
+  Constructor Void .ctor(System.String, System.Guid, System.String, System.String, System.String, System.String, System.String)
+  Method Boolean Equals(PdfBuildEngine.PdfRuntimeIdentity)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfRuntimeIdentity, PdfBuildEngine.PdfRuntimeIdentity)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfRuntimeIdentity, PdfBuildEngine.PdfRuntimeIdentity)
+  Method Int32 GetHashCode()
+  Method PdfBuildEngine.PdfRuntimeIdentity <Clone>$()
+  Method System.String ToString()
+  Method Void Deconstruct(System.String ByRef, System.Guid ByRef, System.String ByRef, System.String ByRef, System.String ByRef, System.String ByRef, System.String ByRef)
+  Property System.Guid EngineModuleId
+  Property System.String EngineVersion
+  Property System.String Globalization
+  Property System.String OperatingSystem
+  Property System.String OperatingSystemArchitecture
+  Property System.String ProcessArchitecture
+  Property System.String Runtime
+
+PdfBuildEngine.PdfSavedDocument
+  Constructor Void .ctor(PdfBuildEngine.PdfDocument, PdfBuildEngine.PdfRenderSettings, System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfAssetHash])
+  Method Boolean Equals(PdfBuildEngine.PdfSavedDocument)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfSavedDocument, PdfBuildEngine.PdfSavedDocument)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfSavedDocument, PdfBuildEngine.PdfSavedDocument)
+  Method Int32 GetHashCode()
+  Method PdfBuildEngine.PdfSavedDocument <Clone>$()
+  Method System.String ToString()
+  Method Void Deconstruct(PdfBuildEngine.PdfDocument ByRef, PdfBuildEngine.PdfRenderSettings ByRef, System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfAssetHash] ByRef)
+  Property PdfBuildEngine.PdfDocument Document
+  Property PdfBuildEngine.PdfRenderSettings Settings
+  Property System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfAssetHash] Assets
+
+PdfBuildEngine.PdfSavedTemplate
+  Constructor Void .ctor(PdfBuildEngine.PdfTemplate, PdfBuildEngine.PdfRenderSettings, System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfAssetHash])
+  Method Boolean Equals(PdfBuildEngine.PdfSavedTemplate)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfSavedTemplate, PdfBuildEngine.PdfSavedTemplate)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfSavedTemplate, PdfBuildEngine.PdfSavedTemplate)
+  Method Int32 GetHashCode()
+  Method PdfBuildEngine.PdfSavedTemplate <Clone>$()
+  Method System.String ToString()
+  Method Void Deconstruct(PdfBuildEngine.PdfTemplate ByRef, PdfBuildEngine.PdfRenderSettings ByRef, System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfAssetHash] ByRef)
+  Property PdfBuildEngine.PdfRenderSettings Settings
+  Property PdfBuildEngine.PdfTemplate Template
+  Property System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfAssetHash] Assets
+
+PdfBuildEngine.PdfSection
+  Constructor Void .ctor(System.String, System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfPlacement], System.Collections.Immutable.ImmutableArray`1[System.String])
+  Method Boolean Equals(PdfBuildEngine.PdfBlock)
+  Method Boolean Equals(PdfBuildEngine.PdfSection)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfSection, PdfBuildEngine.PdfSection)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfSection, PdfBuildEngine.PdfSection)
+  Method Int32 GetHashCode()
+  Method PdfBuildEngine.PdfSection <Clone>$()
+  Method System.String ToString()
+  Method Void Deconstruct(System.String ByRef, System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfPlacement] ByRef, System.Collections.Immutable.ImmutableArray`1[System.String] ByRef)
+  Property System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfPlacement] Children
+  Property System.Collections.Immutable.ImmutableArray`1[System.String] ReadingOrder
+
+PdfBuildEngine.PdfStack
+  Constructor Void .ctor(System.String, System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfBlock], System.Collections.Immutable.ImmutableArray`1[System.String])
+  Method Boolean Equals(PdfBuildEngine.PdfBlock)
+  Method Boolean Equals(PdfBuildEngine.PdfStack)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfStack, PdfBuildEngine.PdfStack)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfStack, PdfBuildEngine.PdfStack)
+  Method Int32 GetHashCode()
+  Method PdfBuildEngine.PdfStack <Clone>$()
+  Method System.String ToString()
+  Method Void Deconstruct(System.String ByRef, System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfBlock] ByRef, System.Collections.Immutable.ImmutableArray`1[System.String] ByRef)
+  Property System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfBlock] Content
+  Property System.Collections.Immutable.ImmutableArray`1[System.String] ReadingOrder
+
+PdfBuildEngine.PdfStyle
+  Constructor Void .ctor()
+  Method Boolean Equals(PdfBuildEngine.PdfStyle)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfStyle, PdfBuildEngine.PdfStyle)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfStyle, PdfBuildEngine.PdfStyle)
+  Method Int32 GetHashCode()
+  Method PdfBuildEngine.PdfStyle <Clone>$()
+  Method System.String ToString()
+  Property System.Nullable`1[PdfBuildEngine.PdfColor] BorderColor
+  Property System.Nullable`1[PdfBuildEngine.PdfColor] TableFill
+  Property System.Nullable`1[PdfBuildEngine.PdfColor] TableHeaderFill
+  Property System.Nullable`1[PdfBuildEngine.PdfColor] TextColor
+  Property System.Nullable`1[PdfBuildEngine.PdfInsets] Padding
+  Property System.Nullable`1[PdfBuildEngine.PdfTextAlignment] Alignment
+  Property System.Nullable`1[System.Double] BorderWidth
+  Property System.Nullable`1[System.Double] FontSize
+  Property System.Nullable`1[System.Double] LineSpacing
+  Property System.Nullable`1[System.Double] ParagraphSpacing
+  Property System.String Font
+
+PdfBuildEngine.PdfTable
+  Constructor Void .ctor(System.String, System.Collections.Immutable.ImmutableArray`1[System.String], System.Collections.Immutable.ImmutableArray`1[System.Collections.Immutable.ImmutableArray`1[System.String]], System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfColumn])
+  Method Boolean Equals(PdfBuildEngine.PdfBlock)
+  Method Boolean Equals(PdfBuildEngine.PdfTable)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfTable, PdfBuildEngine.PdfTable)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfTable, PdfBuildEngine.PdfTable)
+  Method Int32 GetHashCode()
+  Method PdfBuildEngine.PdfTable <Clone>$()
+  Method System.String ToString()
+  Method Void Deconstruct(System.String ByRef, System.Collections.Immutable.ImmutableArray`1[System.String] ByRef, System.Collections.Immutable.ImmutableArray`1[System.Collections.Immutable.ImmutableArray`1[System.String]] ByRef, System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfColumn] ByRef)
+  Property System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfColumn] Columns
+  Property System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfTableCellLanguage] CellLanguages
+  Property System.Collections.Immutable.ImmutableArray`1[System.Collections.Immutable.ImmutableArray`1[System.String]] Rows
+  Property System.Collections.Immutable.ImmutableArray`1[System.String] Headers
+
+PdfBuildEngine.PdfTableCellLanguage
+  Constructor Void .ctor(Int32, Int32, System.String)
+  Method Boolean Equals(PdfBuildEngine.PdfTableCellLanguage)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfTableCellLanguage, PdfBuildEngine.PdfTableCellLanguage)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfTableCellLanguage, PdfBuildEngine.PdfTableCellLanguage)
+  Method Int32 GetHashCode()
+  Method System.String ToString()
+  Method Void Deconstruct(Int32 ByRef, Int32 ByRef, System.String ByRef)
+  Property Int32 Column
+  Property Int32 Row
+  Property System.String Language
+
+PdfBuildEngine.PdfTemplate
+  Constructor Void .ctor(PdfBuildEngine.PdfDocument, System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfTemplateParameter], System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfTemplateBinding], System.String)
+  Method Boolean Equals(PdfBuildEngine.PdfTemplate)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfTemplate, PdfBuildEngine.PdfTemplate)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfTemplate, PdfBuildEngine.PdfTemplate)
+  Method Int32 GetHashCode()
+  Method PdfBuildEngine.PdfTemplate <Clone>$()
+  Method System.String ToString()
+  Method Void Deconstruct(PdfBuildEngine.PdfDocument ByRef, System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfTemplateParameter] ByRef, System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfTemplateBinding] ByRef, System.String ByRef)
+  Property PdfBuildEngine.PdfDocument Document
+  Property System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfTemplateBinding] Bindings
+  Property System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfTemplateParameter] Parameters
+  Property System.String Culture
+  Property PdfBuildEngine.PdfTemplateBooleanLabels BooleanLabels
+
+PdfBuildEngine.PdfTemplateAsset
+  Constructor Void .ctor(PdfBuildEngine.PdfAssetHash)
+  Method Boolean Equals(PdfBuildEngine.PdfTemplateAsset)
+  Method Boolean Equals(PdfBuildEngine.PdfTemplateValue)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfTemplateAsset, PdfBuildEngine.PdfTemplateAsset)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfTemplateAsset, PdfBuildEngine.PdfTemplateAsset)
+  Method Int32 GetHashCode()
+  Method PdfBuildEngine.PdfTemplateAsset <Clone>$()
+  Method System.String ToString()
+  Method Void Deconstruct(PdfBuildEngine.PdfAssetHash ByRef)
+  Property PdfBuildEngine.PdfAssetHash Asset
+
+PdfBuildEngine.PdfTemplateBinder
+  Method PdfBuildEngine.PdfBoundTemplate Bind(PdfBuildEngine.PdfTemplate, PdfBuildEngine.PdfTemplateData, PdfBuildEngine.PdfLimits, System.Threading.CancellationToken)
+
+PdfBuildEngine.PdfTemplateBinding
+  Method Boolean Equals(PdfBuildEngine.PdfTemplateBinding)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfTemplateBinding, PdfBuildEngine.PdfTemplateBinding)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfTemplateBinding, PdfBuildEngine.PdfTemplateBinding)
+  Method Int32 GetHashCode()
+  Method PdfBuildEngine.PdfTemplateBinding <Clone>$()
+  Method System.String ToString()
+  Method Void Deconstruct(System.String ByRef, System.String ByRef)
+  Property System.String Element
+  Property System.String Parameter
+
+PdfBuildEngine.PdfTemplateBooleanLabels
+  Constructor Void .ctor(System.String, System.String, System.String)
+  Method Boolean Equals(PdfBuildEngine.PdfTemplateBooleanLabels)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfTemplateBooleanLabels, PdfBuildEngine.PdfTemplateBooleanLabels)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfTemplateBooleanLabels, PdfBuildEngine.PdfTemplateBooleanLabels)
+  Method Int32 GetHashCode()
+  Method PdfBuildEngine.PdfTemplateBooleanLabels <Clone>$()
+  Method System.String ToString()
+  Method Void Deconstruct(System.String ByRef, System.String ByRef, System.String ByRef)
+  Property System.String Language
+  Property System.String WhenFalse
+  Property System.String WhenTrue
+
+PdfBuildEngine.PdfTemplateColumn
+  Constructor Void .ctor(System.String, System.String)
+  Method Boolean Equals(PdfBuildEngine.PdfTemplateColumn)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfTemplateColumn, PdfBuildEngine.PdfTemplateColumn)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfTemplateColumn, PdfBuildEngine.PdfTemplateColumn)
+  Method Int32 GetHashCode()
+  Method PdfBuildEngine.PdfTemplateColumn <Clone>$()
+  Method System.String ToString()
+  Method Void Deconstruct(System.String ByRef, System.String ByRef)
+  Property System.String Field
+  Property System.String Format
+  Property System.String Language
+  Property System.String LanguageField
+
+PdfBuildEngine.PdfTemplateData
+  Constructor Void .ctor(System.Collections.Immutable.ImmutableDictionary`2[System.String,PdfBuildEngine.PdfTemplateValue])
+  Method Boolean Equals(PdfBuildEngine.PdfTemplateData)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfTemplateData, PdfBuildEngine.PdfTemplateData)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfTemplateData, PdfBuildEngine.PdfTemplateData)
+  Method Int32 GetHashCode()
+  Method PdfBuildEngine.PdfTemplateData <Clone>$()
+  Method System.String ToString()
+  Method Void Deconstruct(System.Collections.Immutable.ImmutableDictionary`2[System.String,PdfBuildEngine.PdfTemplateValue] ByRef)
+  Property System.Collections.Immutable.ImmutableDictionary`2[System.String,PdfBuildEngine.PdfTemplateValue] Values
+
+PdfBuildEngine.PdfTemplateDate
+  Constructor Void .ctor(System.DateOnly)
+  Method Boolean Equals(PdfBuildEngine.PdfTemplateDate)
+  Method Boolean Equals(PdfBuildEngine.PdfTemplateValue)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfTemplateDate, PdfBuildEngine.PdfTemplateDate)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfTemplateDate, PdfBuildEngine.PdfTemplateDate)
+  Method Int32 GetHashCode()
+  Method PdfBuildEngine.PdfTemplateDate <Clone>$()
+  Method System.String ToString()
+  Method Void Deconstruct(System.DateOnly ByRef)
+  Property System.DateOnly Value
+
+PdfBuildEngine.PdfTemplateFlag
+  Constructor Void .ctor(Boolean)
+  Method Boolean Equals(PdfBuildEngine.PdfTemplateFlag)
+  Method Boolean Equals(PdfBuildEngine.PdfTemplateValue)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfTemplateFlag, PdfBuildEngine.PdfTemplateFlag)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfTemplateFlag, PdfBuildEngine.PdfTemplateFlag)
+  Method Int32 GetHashCode()
+  Method PdfBuildEngine.PdfTemplateFlag <Clone>$()
+  Method System.String ToString()
+  Method Void Deconstruct(Boolean ByRef)
+  Property Boolean Value
+
+PdfBuildEngine.PdfTemplateNumber
+  Constructor Void .ctor(System.Decimal)
+  Method Boolean Equals(PdfBuildEngine.PdfTemplateNumber)
+  Method Boolean Equals(PdfBuildEngine.PdfTemplateValue)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfTemplateNumber, PdfBuildEngine.PdfTemplateNumber)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfTemplateNumber, PdfBuildEngine.PdfTemplateNumber)
+  Method Int32 GetHashCode()
+  Method PdfBuildEngine.PdfTemplateNumber <Clone>$()
+  Method System.String ToString()
+  Method Void Deconstruct(System.Decimal ByRef)
+  Property System.Decimal Value
+
+PdfBuildEngine.PdfTemplateParameter
+  Constructor Void .ctor(System.String, PdfBuildEngine.PdfTemplateType, Boolean, PdfBuildEngine.PdfTemplateValue, System.Collections.Immutable.ImmutableDictionary`2[System.String,PdfBuildEngine.PdfTemplateType])
+  Method Boolean Equals(PdfBuildEngine.PdfTemplateParameter)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfTemplateParameter, PdfBuildEngine.PdfTemplateParameter)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfTemplateParameter, PdfBuildEngine.PdfTemplateParameter)
+  Method Int32 GetHashCode()
+  Method PdfBuildEngine.PdfTemplateParameter <Clone>$()
+  Method System.String ToString()
+  Method Void Deconstruct(System.String ByRef, PdfBuildEngine.PdfTemplateType ByRef, Boolean ByRef, PdfBuildEngine.PdfTemplateValue ByRef, System.Collections.Immutable.ImmutableDictionary`2[System.String,PdfBuildEngine.PdfTemplateType] ByRef)
+  Property Boolean Required
+  Property PdfBuildEngine.PdfTemplateType Type
+  Property PdfBuildEngine.PdfTemplateValue Default
+  Property System.Collections.Immutable.ImmutableDictionary`2[System.String,PdfBuildEngine.PdfTemplateType] Fields
+  Property System.String Name
+
+PdfBuildEngine.PdfTemplateRows
+  Constructor Void .ctor(System.Collections.Immutable.ImmutableArray`1[System.Collections.Immutable.ImmutableDictionary`2[System.String,PdfBuildEngine.PdfTemplateValue]])
+  Method Boolean Equals(PdfBuildEngine.PdfTemplateRows)
+  Method Boolean Equals(PdfBuildEngine.PdfTemplateValue)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfTemplateRows, PdfBuildEngine.PdfTemplateRows)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfTemplateRows, PdfBuildEngine.PdfTemplateRows)
+  Method Int32 GetHashCode()
+  Method PdfBuildEngine.PdfTemplateRows <Clone>$()
+  Method System.String ToString()
+  Method Void Deconstruct(System.Collections.Immutable.ImmutableArray`1[System.Collections.Immutable.ImmutableDictionary`2[System.String,PdfBuildEngine.PdfTemplateValue]] ByRef)
+  Property System.Collections.Immutable.ImmutableArray`1[System.Collections.Immutable.ImmutableDictionary`2[System.String,PdfBuildEngine.PdfTemplateValue]] Value
+
+PdfBuildEngine.PdfTemplateText
+  Constructor Void .ctor(System.String)
+  Method Boolean Equals(PdfBuildEngine.PdfTemplateText)
+  Method Boolean Equals(PdfBuildEngine.PdfTemplateValue)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfTemplateText, PdfBuildEngine.PdfTemplateText)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfTemplateText, PdfBuildEngine.PdfTemplateText)
+  Method Int32 GetHashCode()
+  Method PdfBuildEngine.PdfTemplateText <Clone>$()
+  Method System.String ToString()
+  Method Void Deconstruct(System.String ByRef)
+  Property System.String Value
+
+PdfBuildEngine.PdfTemplateType
+  Asset = 4
+  Boolean = 3
+  Date = 2
+  Decimal = 1
+  Rows = 5
+  Text = 0
+
+PdfBuildEngine.PdfTemplateValue
+  Method Boolean Equals(PdfBuildEngine.PdfTemplateValue)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfTemplateValue, PdfBuildEngine.PdfTemplateValue)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfTemplateValue, PdfBuildEngine.PdfTemplateValue)
+  Method Int32 GetHashCode()
+  Method PdfBuildEngine.PdfTemplateValue <Clone>$()
+  Method System.String ToString()
+
+PdfBuildEngine.PdfTextAlignment
+  Center = 1
+  Left = 0
+  Right = 2
+
+PdfBuildEngine.PdfTheme
+  Constructor Void .ctor()
+  Method Boolean Equals(PdfBuildEngine.PdfTheme)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfTheme, PdfBuildEngine.PdfTheme)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfTheme, PdfBuildEngine.PdfTheme)
+  Method Int32 GetHashCode()
+  Method PdfBuildEngine.PdfTheme <Clone>$()
+  Method System.String ToString()
+  Property PdfBuildEngine.PdfStyle Defaults
+  Property System.Collections.Immutable.ImmutableDictionary`2[System.String,PdfBuildEngine.PdfStyle] Named
+  Property System.Collections.Immutable.ImmutableDictionary`2[System.String,PdfBuildEngine.PdfStyle] Roles
+
+PdfBuildEngine.PdfTransform
+  Constructor Void .ctor(Double, Double, Double, Double, Double, Double)
+  Method Boolean Equals(PdfBuildEngine.PdfTransform)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfTransform, PdfBuildEngine.PdfTransform)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfTransform, PdfBuildEngine.PdfTransform)
+  Method Int32 GetHashCode()
+  Method System.String ToString()
+  Method Void Deconstruct(Double ByRef, Double ByRef, Double ByRef, Double ByRef, Double ByRef, Double ByRef)
+  Property Double A
+  Property Double B
+  Property Double C
+  Property Double D
+  Property Double X
+  Property Double Y
+  Property PdfBuildEngine.PdfTransform Identity
+
+PdfBuildEngine.PdfVectorOperator
+  Close = 3
+  Cubic = 2
+  Line = 1
+  Move = 0
+
+PdfBuildEngine.PdfVectorPath
+  Constructor Void .ctor(System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfVectorStep], System.Nullable`1[PdfBuildEngine.PdfColor], System.Nullable`1[PdfBuildEngine.PdfColor], Double, System.Collections.Immutable.ImmutableArray`1[System.Double], Double, System.Nullable`1[PdfBuildEngine.PdfTransform], System.Nullable`1[PdfBuildEngine.PdfBox])
+  Method Boolean Equals(PdfBuildEngine.PdfVectorPath)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfVectorPath, PdfBuildEngine.PdfVectorPath)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfVectorPath, PdfBuildEngine.PdfVectorPath)
+  Method Int32 GetHashCode()
+  Method PdfBuildEngine.PdfVectorPath <Clone>$()
+  Method System.String ToString()
+  Method Void Deconstruct(System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfVectorStep] ByRef, System.Nullable`1[PdfBuildEngine.PdfColor] ByRef, System.Nullable`1[PdfBuildEngine.PdfColor] ByRef, Double ByRef, System.Collections.Immutable.ImmutableArray`1[System.Double] ByRef, Double ByRef, System.Nullable`1[PdfBuildEngine.PdfTransform] ByRef, System.Nullable`1[PdfBuildEngine.PdfBox] ByRef)
+  Property Double Opacity
+  Property Double StrokeWidth
+  Property System.Collections.Immutable.ImmutableArray`1[PdfBuildEngine.PdfVectorStep] Steps
+  Property System.Collections.Immutable.ImmutableArray`1[System.Double] Dashes
+  Property System.Nullable`1[PdfBuildEngine.PdfBox] Clip
+  Property System.Nullable`1[PdfBuildEngine.PdfColor] Fill
+  Property System.Nullable`1[PdfBuildEngine.PdfColor] Stroke
+  Property System.Nullable`1[PdfBuildEngine.PdfTransform] Transform
+
+PdfBuildEngine.PdfVectorStep
+  Constructor Void .ctor(PdfBuildEngine.PdfVectorOperator, Double, Double, Double, Double, Double, Double)
+  Method Boolean Equals(PdfBuildEngine.PdfVectorStep)
+  Method Boolean Equals(System.Object)
+  Method Boolean op_Equality(PdfBuildEngine.PdfVectorStep, PdfBuildEngine.PdfVectorStep)
+  Method Boolean op_Inequality(PdfBuildEngine.PdfVectorStep, PdfBuildEngine.PdfVectorStep)
+  Method Int32 GetHashCode()
+  Method PdfBuildEngine.PdfVectorStep Close()
+  Method PdfBuildEngine.PdfVectorStep Cubic(Double, Double, Double, Double, Double, Double)
+  Method PdfBuildEngine.PdfVectorStep Line(Double, Double)
+  Method PdfBuildEngine.PdfVectorStep Move(Double, Double)
+  Method System.String ToString()
+  Method Void Deconstruct(PdfBuildEngine.PdfVectorOperator ByRef, Double ByRef, Double ByRef, Double ByRef, Double ByRef, Double ByRef, Double ByRef)
+  Property Double X
+  Property Double X2
+  Property Double X3
+  Property Double Y
+  Property Double Y2
+  Property Double Y3
+  Property PdfBuildEngine.PdfVectorOperator Operator
+
+PdfBuildEngine.PdfVersion
+  Pdf17 = 0
+  Pdf20 = 1

@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <PackageId>PdfBuildEngine</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>Peter537</Authors>
+    <Description>Managed C# library for generating tagged PDF documents.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <!-- The release workflow supplies verified repository metadata when packing a committed candidate. -->
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+    <PathMap Condition="'$(Configuration)' == 'Release'">$(MSBuildProjectDirectory)=/_/src/PdfBuildEngine</PathMap>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="../../LICENSE" Pack="true" PackagePath="" />
+    <None Include="../../README.md" Pack="true" PackagePath="" />
+    <None Include="../../docs/getting-started.md;../../docs/usage.md;../../docs/persistence.md;../../docs/record-and-replay.md;../../docs/verification.md;../../docs/api-0.1.0.txt" Pack="true" PackagePath="docs/" />
+    <None Include="../../docs/reference/*.md" Pack="true" PackagePath="docs/reference/" />
+  </ItemGroup>
+</Project>

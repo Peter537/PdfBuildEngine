@@ -1,0 +1,302 @@
+name: Release PdfBuildEngine 0.1.0 to NuGet
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Dry run builds the candidate. Publish uses a previously cleared artifact.
+        type: choice
+        required: true
+        default: dry-run
+        options:
+          - dry-run
+          - publish
+      source_commit:
+        description: Approved full commit SHA identified by v0.1.0 on main
+        type: string
+        required: true
+      dry_run_id:
+        description: Cleared dry-run workflow run ID (publish only)
+        type: string
+      dry_run_attempt:
+        description: Cleared dry-run attempt number (publish only)
+        type: string
+      artifact_id:
+        description: Cleared immutable GitHub artifact ID (publish only)
+        type: string
+      artifact_sha256:
+        description: Cleared GitHub artifact archive SHA-256, 64 hex characters (publish only)
+        type: string
+      package_sha256:
+        description: Cleared .nupkg SHA-256, 64 hex characters (publish only)
+        type: string
+      confirm_publish:
+        description: I approve publishing this verified artifact to NuGet.org
+        type: boolean
+        default: false
+
+permissions: {}
+
+env:
+  APPROVED_COMMIT: ${{ inputs.source_commit }}
+  RELEASE_SDK: '10.0.405'
+  DOTNET_ADD_GLOBAL_TOOLS_TO_PATH: '0'
+  DOTNET_GENERATE_ASPNET_CERTIFICATE: '0'
+  DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+
+jobs:
+  dry-run:
+    if: github.event_name == 'workflow_dispatch' && github.repository == 'Peter537/PdfBuildEngine' && github.ref == 'refs/heads/main' && inputs.mode == 'dry-run'
+    runs-on: windows-2025
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      # This guard must work before checkout and before trusting any repository code.
+      - &start-guard
+        name: Capture the saved Windows environment
+        id: host
+        run: |
+          $guard = Join-Path $env:RUNNER_TEMP 'Guard-Release.ps1'
+          $source = @'
+          param([scriptblock]$Step = {}, [switch]$Initialize)
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          function Read-SavedPath {
+              foreach ($entry in @(
+                  @([Microsoft.Win32.Registry]::CurrentUser, 'Environment'),
+                  @([Microsoft.Win32.Registry]::LocalMachine, 'SYSTEM\CurrentControlSet\Control\Session Manager\Environment')
+              )) {
+                  $key = $entry[0].OpenSubKey($entry[1], $false)
+                  if ($null -eq $key) { throw 'Saved environment unavailable.' }
+                  try {
+                      if ($key.GetValueNames() -notcontains 'Path') { 'Absent'; ''; continue }
+                      $kind = $key.GetValueKind('Path')
+                      $value = $key.GetValue('Path', $null, [Microsoft.Win32.RegistryValueOptions]::DoNotExpandEnvironmentNames)
+                      if ($kind -notin 'String', 'ExpandString' -or $value -isnot [string]) {
+                          throw 'Cannot verify saved PATH.'
+                      }
+                      $kind.ToString()
+                      $value
+                  } finally { $key.Dispose() }
+              }
+          }
+          $before = @(Read-SavedPath)
+          if ($before.Count -ne 4) { throw 'Incomplete saved PATH check.' }
+          $stamp = Join-Path $PSScriptRoot 'saved-path.digest'
+          $bytes = [Text.Encoding]::Unicode.GetBytes($before -join [char]0)
+          $hash = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($bytes))
+          try {
+              if ($Initialize) { New-Item -ItemType File -Path $stamp -Value $hash | Out-Null }
+              if ([IO.File]::ReadAllText($stamp) -cne $hash) { throw 'Saved PATH changed between steps.' }
+              & $Step
+          } finally {
+              $after = @(Read-SavedPath)
+              if ($after.Count -ne 4) { throw 'Incomplete saved PATH check.' }
+              foreach ($i in 0..3) {
+                  if (-not [string]::Equals($before[$i], $after[$i], [StringComparison]::Ordinal)) {
+                      throw 'Saved PATH or registry type changed during the step.'
+                  }
+              }
+          }
+          '@
+          New-Item -ItemType File -Path $guard -Value $source | Out-Null
+          & $guard -Initialize
+      - name: Set isolated runner paths
+        run: |
+          & (Join-Path $env:RUNNER_TEMP 'Guard-Release.ps1') {
+            "DOTNET_INSTALL_DIR=$(Join-Path $env:RUNNER_TEMP 'pdfbuildengine-dotnet')" >> $env:GITHUB_ENV
+            $cache = New-Item -ItemType Directory -Path (Join-Path $env:RUNNER_TEMP 'pdfbuildengine-packages')
+            "NUGET_PACKAGES=$($cache.FullName)" >> $env:GITHUB_ENV
+            "RELEASE_OUTPUT=$(Join-Path $env:RUNNER_TEMP 'pdfbuildengine-release-artifact')" >> $env:GITHUB_ENV
+            "CONSUMER_OUTPUT=$(Join-Path $env:RUNNER_TEMP 'pdfbuildengine-release-consumer')" >> $env:GITHUB_ENV
+            $config = Join-Path $env:RUNNER_TEMP 'pdfbuildengine-restore.NuGet.Config'
+            '<configuration><packageSources><clear /><add key="nuget.org" value="https://api.nuget.org/v3/index.json" /></packageSources><fallbackPackageFolders><clear /></fallbackPackageFolders></configuration>' | Set-Content -LiteralPath $config -Encoding utf8NoBOM
+            "RELEASE_RESTORE_CONFIG=$config" >> $env:GITHUB_ENV
+          }
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ github.workflow_sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - &check-host
+        name: Compare saved PATH after the action, including on failure
+        if: always() && steps.host.outcome == 'success'
+        run: |
+          & (Join-Path $env:RUNNER_TEMP 'Guard-Release.ps1')
+      - &verify-refs
+        name: Check release inputs before loading any repository script
+        run: |
+          $guard = Join-Path $env:RUNNER_TEMP 'Guard-Release.ps1'
+          & $guard {
+            if ($env:APPROVED_COMMIT -cnotmatch '^[0-9a-f]{40}$') { throw 'Supply the approved full source SHA.' }
+            if ((git rev-parse --verify 'refs/tags/v0.1.0^{commit}') -cne $env:APPROVED_COMMIT) { throw 'The tag differs from the approved SHA.' }
+          }
+          & $guard { git merge-base --is-ancestor $env:APPROVED_COMMIT refs/remotes/origin/main }
+          & $guard {
+            git diff --exit-code --no-ext-diff --no-textconv $env:APPROVED_COMMIT $env:GITHUB_WORKFLOW_SHA -- .github/workflows/release-nuget.yml samples/Verification/release_candidate.py samples/Verification/VerificationHost.ps1
+          }
+      - name: Confirm private staging and approved source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          & (Join-Path $env:RUNNER_TEMP 'Guard-Release.ps1') {
+            $PSNativeCommandUseErrorActionPreference = $true
+            . ./samples/Verification/VerificationHost.ps1
+            Invoke-VerificationCommand python @('-I', '-B', 'samples/Verification/release_candidate.py', 'private-repository')
+            Invoke-VerificationCommand python @('-I', '-B', 'samples/Verification/release_candidate.py', 'checkout')
+          }
+      - uses: actions/setup-dotnet@baa11fbfe1d6520db94683bd5c7a3818018e4309 # v5.1.0
+        with:
+          dotnet-version: ${{ env.RELEASE_SDK }}
+      - *check-host
+      - name: Restore, build, test and pack the approved checkout
+        id: package
+        run: |
+          & (Join-Path $env:RUNNER_TEMP 'Guard-Release.ps1') {
+            $PSNativeCommandUseErrorActionPreference = $true
+            . ./samples/Verification/VerificationHost.ps1
+            if ((Invoke-VerificationCommand dotnet @('--version')) -cne $env:RELEASE_SDK) { throw 'Unexpected release SDK.' }
+            Invoke-VerificationCommand dotnet @('restore', 'PdfBuildEngine.slnx', '--locked-mode', '--configfile', $env:RELEASE_RESTORE_CONFIG, '-p:NuGetAuditMode=all')
+            Invoke-VerificationCommand dotnet @('build', 'PdfBuildEngine.slnx', '-c', 'Release', '--no-restore')
+            Invoke-VerificationCommand dotnet @('test', 'PdfBuildEngine.slnx', '-c', 'Release', '--no-build')
+            New-Item -ItemType Directory -Path $env:RELEASE_OUTPUT | Out-Null
+            Invoke-VerificationCommand dotnet @('pack', 'src/PdfBuildEngine/PdfBuildEngine.csproj', '-c', 'Release', '--no-build', '--output', $env:RELEASE_OUTPUT, '-p:RepositoryType=git', '-p:RepositoryUrl=https://github.com/Peter537/PdfBuildEngine', "-p:RepositoryCommit=$env:APPROVED_COMMIT")
+            $digest = (Get-FileHash -LiteralPath (Join-Path $env:RELEASE_OUTPUT 'PdfBuildEngine.0.1.0.nupkg')).Hash.ToLowerInvariant()
+            "sha256=$digest" >> $env:GITHUB_OUTPUT
+          }
+      - name: Install exact candidate and verify both editions
+        env:
+          PACKAGE_SHA256: ${{ steps.package.outputs.sha256 }}
+        run: |
+          & (Join-Path $env:RUNNER_TEMP 'Guard-Release.ps1') {
+            $PSNativeCommandUseErrorActionPreference = $true
+            New-Item -ItemType Directory -Path $env:CONSUMER_OUTPUT | Out-Null
+            $body = 'samples/PdfBuildEngine.Samples/Assets/LiberationSans-Regular.ttf'
+            $display = Join-Path $env:WINDIR 'Fonts/arial.ttf'
+            ./samples/Verification/Test-LocalPackage.ps1 -PackageMode Candidate -OutputDirectory $env:CONSUMER_OUTPUT -BodyFont $body -DisplayFont $display -CandidatePackage (Join-Path $env:RELEASE_OUTPUT 'PdfBuildEngine.0.1.0.nupkg') -CandidateSha256 $env:PACKAGE_SHA256 -SourceCommit $env:APPROVED_COMMIT
+            . ./samples/Verification/VerificationHost.ps1
+            Invoke-VerificationCommand python @('-I', '-B', 'samples/Verification/release_candidate.py', 'receipt', $env:RELEASE_OUTPUT, '--consumer', (Join-Path $env:CONSUMER_OUTPUT 'package-consumer-identity.json'))
+          }
+      - name: Recheck access before upload
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          & (Join-Path $env:RUNNER_TEMP 'Guard-Release.ps1') {
+            . ./samples/Verification/VerificationHost.ps1
+            Invoke-VerificationCommand python @('-I', '-B', 'samples/Verification/release_candidate.py', 'private-repository')
+          }
+      - name: Upload the package and receipt
+        id: upload
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: pdfbuildengine-0.1.0-run-${{ github.run_id }}-attempt-${{ github.run_attempt }}
+          path: |
+            ${{ env.RELEASE_OUTPUT }}/PdfBuildEngine.0.1.0.nupkg
+            ${{ env.RELEASE_OUTPUT }}/release-receipt.json
+          if-no-files-found: error
+          retention-days: 21
+      - *check-host
+      - name: Record immutable release identity
+        env:
+          ARTIFACT_ID: ${{ steps.upload.outputs.artifact-id }}
+          ARTIFACT_SHA256: ${{ steps.upload.outputs.artifact-digest }}
+          PACKAGE_SHA256: ${{ steps.package.outputs.sha256 }}
+        run: |
+          & (Join-Path $env:RUNNER_TEMP 'Guard-Release.ps1') {
+            if ($env:ARTIFACT_ID -cnotmatch '^[1-9][0-9]*$' -or $env:ARTIFACT_SHA256 -cnotmatch '^[0-9a-f]{64}$') {
+              throw 'The upload did not return an immutable artifact ID and digest.'
+            }
+            @"
+          ## Release candidate for verification
+          - Source SHA $env:APPROVED_COMMIT (v0.1.0)
+          - Workflow $env:GITHUB_WORKFLOW_REF at $env:GITHUB_WORKFLOW_SHA
+          - Run $env:GITHUB_RUN_ID attempt $env:GITHUB_RUN_ATTEMPT
+          - Artifact ID $env:ARTIFACT_ID
+          - Artifact archive SHA-256 $env:ARTIFACT_SHA256
+          - Package SHA-256 $env:PACKAGE_SHA256
+          "@ >> $env:GITHUB_STEP_SUMMARY
+          }
+      - &finish-guard
+        name: Finish the Windows environment check
+        if: always() && steps.host.outcome == 'success'
+        run: |
+          $guard = Join-Path $env:RUNNER_TEMP 'Guard-Release.ps1'
+          try { & $guard }
+          finally {
+            Remove-Item -LiteralPath (Join-Path $env:RUNNER_TEMP 'saved-path.digest')
+            Remove-Item -LiteralPath $guard
+          }
+
+  publish:
+    if: github.event_name == 'workflow_dispatch' && github.repository == 'Peter537/PdfBuildEngine' && github.ref == 'refs/heads/main' && inputs.mode == 'publish' && inputs.confirm_publish
+    runs-on: windows-2025
+    timeout-minutes: 15
+    environment: nuget-release
+    concurrency:
+      group: nuget-pdfbuildengine-0.1.0
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    env:
+      PACKAGE_SHA256: ${{ inputs.package_sha256 }}
+    steps:
+      - *start-guard
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ github.workflow_sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - *check-host
+      - *verify-refs
+      - name: Download and prove the exact cleared dry-run artifact
+        env:
+          VERIFIED_PACKAGE: ${{ runner.temp }}/PdfBuildEngine.0.1.0.nupkg
+          GH_TOKEN: ${{ github.token }}
+          DRY_RUN_ID: ${{ inputs.dry_run_id }}
+          DRY_RUN_ATTEMPT: ${{ inputs.dry_run_attempt }}
+          ARTIFACT_ID: ${{ inputs.artifact_id }}
+          ARTIFACT_SHA256: ${{ inputs.artifact_sha256 }}
+        run: |
+          & (Join-Path $env:RUNNER_TEMP 'Guard-Release.ps1') {
+            $PSNativeCommandUseErrorActionPreference = $true
+            . ./samples/Verification/VerificationHost.ps1
+            Invoke-VerificationCommand python @('-I', '-B', 'samples/Verification/release_candidate.py', 'verify-publish', $env:VERIFIED_PACKAGE)
+          }
+      - name: Require the minimum installed publish SDK
+        working-directory: ${{ runner.temp }}
+        run: |
+          & (Join-Path $env:RUNNER_TEMP 'Guard-Release.ps1') {
+            $PSNativeCommandUseErrorActionPreference = $true
+            @{ sdk = @{ version = $env:RELEASE_SDK; rollForward = 'latestFeature' } } |
+              ConvertTo-Json | Set-Content -LiteralPath 'global.json' -Encoding utf8NoBOM
+            . (Join-Path $env:GITHUB_WORKSPACE 'samples/Verification/VerificationHost.ps1')
+            $sdk = Invoke-VerificationCommand dotnet @('--version')
+            if ([version]$sdk -lt [version]$env:RELEASE_SDK) { throw 'The installed publish SDK is below the security baseline.' }
+            "Publish SDK $sdk" >> $env:GITHUB_STEP_SUMMARY
+          }
+      - name: Exchange GitHub OIDC for a NuGet push credential
+        uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
+        id: nuget
+        with:
+          user: Peter537
+      - *check-host
+      - name: Push the already verified package to NuGet.org
+        working-directory: ${{ runner.temp }}
+        env:
+          VERIFIED_PACKAGE: ${{ runner.temp }}/PdfBuildEngine.0.1.0.nupkg
+          NUGET_PUSH_CREDENTIAL: ${{ steps.nuget.outputs.NUGET_API_KEY }}
+        run: |
+          & (Join-Path $env:RUNNER_TEMP 'Guard-Release.ps1') {
+            $PSNativeCommandUseErrorActionPreference = $true
+            if ((Get-FileHash -LiteralPath $env:VERIFIED_PACKAGE).Hash.ToLowerInvariant() -cne $env:PACKAGE_SHA256) {
+              throw 'The candidate changed before push.'
+            }
+            $config = Join-Path $env:RUNNER_TEMP 'pdfbuildengine-publish.NuGet.Config'
+            '<configuration><packageSources><clear /></packageSources></configuration>' | Set-Content -LiteralPath $config -Encoding utf8NoBOM
+            . (Join-Path $env:GITHUB_WORKSPACE 'samples/Verification/VerificationHost.ps1')
+            Invoke-VerificationCommand dotnet @('nuget', 'push', $env:VERIFIED_PACKAGE, '--source', 'https://api.nuget.org/v3/index.json', '--api-key', $env:NUGET_PUSH_CREDENTIAL, '--configfile', $config, '--no-symbols')
+          }
+      - *finish-guard

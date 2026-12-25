@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>PDF inspection</title>
+<style>
+body { margin: 0; font: 14px system-ui, sans-serif; color: #243543; }
+header { position: absolute; inset: 0 0 auto; min-height: 62px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 0 15px; background: white; border-bottom: 1px solid #b9c5cc; }
+header input[type="number"] { width: 6ch; }
+aside { position: absolute; inset: 64px auto 0 0; width: 230px; overflow: auto; padding: 12px; box-sizing: border-box; background: #f7f8f8; border-right: 1px solid #b9c5cc; }
+aside ol { padding-left: 15px; }
+aside a { color: #21507e; display: inline-block; padding: 3px; }
+#container { position: absolute; inset: 64px 0 0 230px; overflow: auto; background: #dee4e7; }
+.page { position: relative; margin: 10px auto; background: white; }
+.page canvas { display: block; width: 100%; height: 100%; }
+.textLayer, .annotationLayer { position: absolute; inset: 0; overflow: hidden; }
+.textLayer { line-height: 1; text-align: initial; text-size-adjust: none; forced-color-adjust: none; }
+.textLayer :is(span, br) { position: absolute; color: transparent; white-space: pre; transform-origin: 0 0; }
+.textLayer span:not(.markedContent) { --font-height: 0px; --rotate: 0deg; --scale-x: 1; cursor: text;
+  font-size: calc(var(--font-height) * var(--total-scale-factor) * var(--min-font-size, 1));
+  transform: rotate(var(--rotate)) scaleX(var(--scale-x)) scale(calc(1 / var(--min-font-size, 1))); }
+.textLayer .markedContent { display: contents; }
+.textLayer .match { background: #ffce4d80; }
+.textLayer ::selection { background: #2f74d473; }
+.structTree { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.annotationLayer { pointer-events: none; }
+.annotationLayer a { position: absolute; pointer-events: auto; }
+.annotationLayer a:is(:hover, :focus-visible) { background: #5685aa28; outline: 1px solid #21507e; }
+</style>
+<header>
+  <a href="/">Corpus</a>
+  <strong id="status">Opening PDF</strong>
+  <form id="page-selection"><label>Page <input id="pages" type="number" value="1" min="1" required disabled></label> <button disabled>Go</button></form>
+  <span>Label <output id="page-label" aria-label="Page label"></output></span>
+  <button id="history-back" type="button" disabled>Back</button>
+  <button id="history-forward" type="button" disabled>Forward</button>
+  <label>Zoom <select id="zoom"><option value="1.15">115%</option><option value="1">100%</option><option value="1.85">185%</option><option value="page-fit">Fit page</option></select></label>
+  <form id="search"><label>Find <input id="query" type="search"></label> <button>Find</button> <span id="matches"></span></form>
+  <span id="landing"></span>
+</header>
+<aside><strong>Bookmarks</strong><ol id="outline"></ol></aside>
+<div id="container" role="main"><div id="viewer"></div></div>
+<script id="expected" type="application/json">__EXPECTATION__</script>
+<script type="module" src="/live.mjs"></script>
+</html>

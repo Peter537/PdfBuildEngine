@@ -1,0 +1,11 @@
+bin/
+obj/
+TestResults/
+.vs/
+*.user
+__pycache__/
+*.pyc
+/samples/PdfBuildEngine.Samples/FixedDocument.pdf
+/samples/PdfBuildEngine.Samples/FlowDocument.pdf
+/samples/PdfBuildEngine.Samples/MediaDocument.pdf
+/samples/PdfBuildEngine.GettingStarted/GettingStarted.pdf

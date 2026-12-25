@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Assets/*.jpg;Assets/*.png" />
+    <ProjectReference Include="../../src/PdfBuildEngine/PdfBuildEngine.csproj" />
+    <Compile Include="../Verification/BrowserExpectation.cs" Link="Verification/BrowserExpectation.cs" />
+    <Compile Include="../../tests/PdfBuildEngine.Tests/PdfInspector.cs" Link="Verification/PdfInspector.cs" />
+    <Compile Include="../../tests/PdfBuildEngine.Tests/TrueTypeFixture.cs" Link="TrueTypeFixture.cs" />
+  </ItemGroup>
+</Project>
